@@ -1,717 +1,1154 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LOST - UASLP | Sistema de Gestión de Objetos Perdidos</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #004b87;
-            --primary-dark: #003366;
-            --secondary: #e67e22;
-            --secondary-hover: #d35400;
-            --bg-color: #f4f7f6;
-            --card-bg: #ffffff;
-            --text-main: #2c3e50;
-            --text-muted: #7f8c8d;
-            --border-color: #e2e8f0;
-            --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-            --radius: 12px;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOST-UASLP | Sistema de Gestión de Objetos Perdidos</title>
+  <style>
+    :root {
+      --primary: #15803d;
+      --primary-dark: #14532d;
+      --primary-light: #dcfce7;
+      --accent: #10b981;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --warning-bg: #fef3c7;
+      --warning-text: #92400e;
+      --info-bg: #e0f2fe;
+      --info-text: #075985;
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Poppins', sans-serif;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.6;
-        }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
 
-        header {
-            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-            color: white;
-            padding: 1rem 2rem;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
+    /* Header & Nav */
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: white;
+      padding: 1rem 2rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
 
-        .navbar {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
 
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 1.5rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-        }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
 
-        .logo i {
-            font-size: 1.8rem;
-            color: var(--secondary);
-        }
+    .logo-badge {
+      width: 44px;
+      height: 44px;
+      background: white;
+      color: var(--primary);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.25rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
 
-        .nav-links {
-            display: flex;
-            gap: 1.5rem;
-            list-style: none;
-        }
+    .brand-text h1 {
+      font-size: 1.35rem;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+    }
 
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
+    .brand-text span {
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
 
-        .nav-links a:hover {
-            color: var(--secondary);
-        }
+    nav {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
 
-        .hero {
-            background: linear-gradient(rgba(0, 75, 135, 0.85), rgba(0, 51, 102, 0.85)), url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1350&q=80') center/cover;
-            color: white;
-            text-align: center;
-            padding: 4rem 1rem 5rem 1rem;
-        }
+    nav button {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
 
-        .hero h1 {
-            font-size: 2.8rem;
-            margin-bottom: 1rem;
-            font-weight: 700;
-        }
+    nav button:hover, nav button.active {
+      background: white;
+      color: var(--primary-dark);
+    }
 
-        .hero p {
-            font-size: 1.2rem;
-            max-width: 700px;
-            margin: 0 auto 2rem auto;
-            opacity: 0.9;
-        }
+    /* Main Container */
+    main {
+      max-width: 1200px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1.25rem;
+    }
 
-        .search-bar {
-            max-width: 600px;
-            margin: 0 auto;
-            display: flex;
-            background: white;
-            border-radius: 50px;
-            padding: 5px 8px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-        }
+    .section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
 
-        .search-bar input {
-            border: none;
-            padding: 12px 20px;
-            flex: 1;
-            border-radius: 50px 0 0 50px;
-            outline: none;
-            font-size: 1rem;
-        }
+    .section.active {
+      display: block;
+    }
 
-        .search-bar button {
-            background-color: var(--secondary);
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 50px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: background 0.3s;
-        }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-        .search-bar button:hover {
-            background-color: var(--secondary-hover);
-        }
+    /* Hero Banner */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--primary);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
 
-        .container {
-            max-width: 1200px;
-            margin: -40px auto 3rem auto;
-            padding: 0 1rem;
-            position: relative;
-            z-index: 10;
-        }
+    .hero-info h2 {
+      color: var(--primary-dark);
+      font-size: 1.45rem;
+      margin-bottom: 0.35rem;
+    }
 
-        .quick-actions {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 3rem;
-        }
+    .hero-info p {
+      color: var(--muted);
+      max-width: 680px;
+      font-size: 0.95rem;
+    }
 
-        .action-card {
-            background: var(--card-bg);
-            padding: 1.8rem;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            text-align: center;
-            border-bottom: 4px solid var(--primary);
-            transition: transform 0.3s, box-shadow 0.3s;
-            cursor: pointer;
-        }
+    .hero-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
 
-        .action-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-        }
+    /* KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
 
-        .action-card i {
-            font-size: 2.5rem;
-            color: var(--primary);
-            margin-bottom: 1rem;
-        }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
 
-        .action-card h3 {
-            margin-bottom: 0.5rem;
-            color: var(--primary-dark);
-        }
+    .kpi-card .label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
 
-        .action-card p {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
+    .kpi-card .value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 0.25rem 0;
+    }
 
-        .main-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 2rem;
-        }
+    .kpi-card .sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
 
-        @media (max-width: 850px) {
-            .main-grid {
-                grid-template-columns: 1fr;
-            }
-        }
+    /* Process Steps */
+    .process-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.75rem;
+    }
 
-        .section-title {
-            font-size: 1.5rem;
-            color: var(--primary-dark);
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+    .process-box h3 {
+      margin-bottom: 1rem;
+      color: var(--primary-dark);
+      font-size: 1.15rem;
+    }
 
-        .section-title i {
-            color: var(--secondary);
-        }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
 
-        .filter-container {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-            flex-wrap: wrap;
-        }
+    .step-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+    }
 
-        .filter-container select {
-            padding: 8px 15px;
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-            background: white;
-            color: var(--text-main);
-            outline: none;
-        }
+    .step-num {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      line-height: 26px;
+      margin-bottom: 0.5rem;
+    }
 
-        .catalog-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-            gap: 1.5rem;
-        }
+    .step-item h4 {
+      font-size: 0.98rem;
+      margin-bottom: 0.25rem;
+    }
 
-        .item-card {
-            background: var(--card-bg);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            border: 1px solid var(--border-color);
-            transition: transform 0.2s;
-        }
+    .step-item p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
 
-        .item-card:hover {
-            transform: scale(1.02);
-        }
+    /* Buttons */
+    .btn {
+      padding: 0.65rem 1.2rem;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: background 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
 
-        .item-img {
-            height: 160px;
-            background-color: #e9ecef;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-muted);
-            font-size: 3rem;
-            position: relative;
-        }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
 
-        .item-badge {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            background: var(--secondary);
-            color: white;
-            font-size: 0.75rem;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-weight: 600;
-        }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
 
-        .item-details {
-            padding: 1.2rem;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
+    .btn-outline {
+      background: white;
+      color: var(--primary-dark);
+      border: 1px solid var(--primary);
+    }
 
-        .item-details h4 {
-            font-size: 1.1rem;
-            margin-bottom: 0.4rem;
-            color: var(--primary-dark);
-        }
+    .btn-outline:hover {
+      background: var(--primary-light);
+    }
 
-        .item-info {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-bottom: 0.3rem;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
+    .btn-sm {
+      padding: 0.4rem 0.75rem;
+      font-size: 0.82rem;
+    }
 
-        .btn-claim {
-            margin-top: auto;
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 8px 0;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 500;
-            width: 100%;
-            transition: background 0.3s;
-            text-align: center;
-            text-decoration: none;
-            display: block;
-        }
+    /* Filters & Catalog */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      background: var(--surface);
+      padding: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
 
-        .btn-claim:hover {
-            background: var(--primary-dark);
-        }
+    .toolbar input, .toolbar select {
+      padding: 0.6rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      flex: 1;
+      min-width: 190px;
+    }
 
-        .workflow-card {
-            background: var(--card-bg);
-            padding: 1.5rem;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            margin-bottom: 2rem;
-        }
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.15rem;
+    }
 
-        .timeline {
-            position: relative;
-            padding-left: 20px;
-            border-left: 2px solid var(--border-color);
-        }
+    .item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
 
-        .timeline-item {
-            position: relative;
-            margin-bottom: 1.5rem;
-        }
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
 
-        .timeline-item:last-child {
-            margin-bottom: 0;
-        }
+    .folio {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
 
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -26px;
-            top: 4px;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: var(--secondary);
-            border: 2px solid white;
-        }
+    .status-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
 
-        .timeline-item h5 {
-            font-size: 0.95rem;
-            color: var(--primary-dark);
-        }
+    .status-resguardo { background: var(--info-bg); color: var(--info-text); }
+    .status-perdido { background: var(--warning-bg); color: var(--warning-text); }
+    .status-entregado { background: var(--primary-light); color: var(--primary-dark); }
 
-        .timeline-item p {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
+    .item-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-top: 0.35rem;
+    }
 
-        .modal {
-            display: none;
-            position: fixed;
-            top:0; left:0; width:100%; height:100%;
-            background: rgba(0,0,0,0.6);
-            justify-content: center;
-            align-items: center;
-            z-index: 2000;
-            padding: 1rem;
-        }
+    .item-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
 
-        .modal-content {
-            background: white;
-            border-radius: var(--radius);
-            max-width: 550px;
-            width: 100%;
-            padding: 2rem;
-            position: relative;
-            max-height: 90vh;
-            overflow-y: auto;
-        }
+    .item-meta p {
+      margin-bottom: 0.2rem;
+    }
 
-        .close-btn {
-            position: absolute;
-            top: 15px;
-            right: 20px;
-            font-size: 1.5rem;
-            cursor: pointer;
-            color: var(--text-muted);
-        }
+    .fee-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+    }
 
-        .form-group {
-            margin-bottom: 1.2rem;
-        }
+    .fee-price {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
 
-        .form-group label {
-            display: block;
-            font-size: 0.9rem;
-            font-weight: 600;
-            margin-bottom: 0.4rem;
-        }
+    /* Forms */
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      max-width: 760px;
+      margin: 0 auto;
+    }
 
-        .form-group input, .form-group select, .form-group textarea {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            outline: none;
-        }
+    .form-card h3 {
+      color: var(--primary-dark);
+      margin-bottom: 0.35rem;
+    }
 
-        .form-group input:focus {
-            border-color: var(--primary);
-        }
+    .form-card p.desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
 
-        .submit-btn {
-            background: var(--secondary);
-            color: white;
-            border: none;
-            padding: 12px;
-            border-radius: 6px;
-            width: 100%;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
 
-        .submit-btn:hover {
-            background: var(--secondary-hover);
-        }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 0.85rem;
+    }
 
-        .services-card {
-            background: linear-gradient(135deg, #2c3e50, #34495e);
-            color: white;
-            padding: 1.5rem;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-        }
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
 
-        .services-card h4 {
-            color: var(--secondary);
-            margin-bottom: 1rem;
-        }
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
 
-        .services-list {
-            list-style: none;
-        }
+    .preview-fee {
+      background: var(--primary-light);
+      border: 1px solid #86efac;
+      color: var(--primary-dark);
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      margin: 0.75rem 0 1.25rem;
+      font-size: 0.92rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
 
-        .services-list li {
-            font-size: 0.88rem;
-            margin-bottom: 0.8rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+    /* Tariff Table */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+      padding: 1.25rem;
+    }
 
-        .services-list i {
-            color: var(--secondary);
-        }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
 
-        footer {
-            background: var(--primary-dark);
-            color: white;
-            text-align: center;
-            padding: 2rem;
-            margin-top: 4rem;
-            font-size: 0.9rem;
-        }
-    </style>
+    th, td {
+      padding: 0.75rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background: var(--primary-dark);
+      color: white;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .highlight-col {
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: #f0fdf4 !important;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: white;
+      border-radius: 14px;
+      max-width: 500px;
+      width: 100%;
+      padding: 1.5rem;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
+    }
+
+    .modal h3 {
+      color: var(--primary-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.65rem;
+      margin-top: 1.25rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: var(--primary-dark);
+      color: white;
+      padding: 0.85rem 1.2rem;
+      border-radius: 10px;
+      box-shadow: 0 10px 15px rgba(0,0,0,0.2);
+      display: none;
+      z-index: 300;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      background: white;
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <nav class="navbar">
-            <div class="logo">
-                <i class="fa-solid fa-box-open"></i>
-                <span>LOST <small style="font-size: 0.6em; opacity: 0.8;">- UASLP</small></span>
-            </div>
-            <ul class="nav-links">
-                <li><a href="#catalogo">Objetos Registrados</a></li>
-                <li><a href="#proceso">¿Cómo Funciona?</a></li>
-                <li><a href="javascript:void(0)" onclick="openModal('reportModal')">Reportar Objeto</a></li>
-                <li><a href="#servicios">Servicios</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <section class="hero">
-        <h1>Sistema de Gestión de Objetos Perdidos</h1>
-        <p>Recupera tus pertenencias en la comunidad universitaria de forma rápida, segura y organizada.</p>
-        <div class="search-bar">
-            <input type="text" placeholder="¿Qué estás buscando? (Ej. Mochila, Calculadora, Llaves...)">
-            <button><i class="fa-solid fa-magnifying-glass"></i> Buscar</button>
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <div class="logo-badge">🔍</div>
+        <div class="brand-text">
+          <h1>LOST - UASLP</h1>
+          <span>Sistema de Gestión de Objetos Perdidos · Piloto Facultad de Ciencias</span>
         </div>
+      </div>
+      <nav>
+        <button class="active" onclick="showSection('inicio', this)">Inicio y Catálogo</button>
+        <button onclick="showSection('reportar-perdido', this)">Reportar Extravío</button>
+        <button onclick="showSection('registrar-hallazgo', this)">Registrar Objeto Encontrado</button>
+        <button onclick="showSection('tabulador', this)">Tabulador de Tarifas (3.5%)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECCIÓN 1: INICIO Y CATÁLOGO -->
+    <section id="inicio" class="section active">
+      <div class="hero">
+        <div class="hero-info">
+          <h2>Centralización y trazabilidad de pertenencias en la UASLP</h2>
+          <p>
+            Plataforma digital conectada al módulo físico de resguardo (20 m² en Facultad de Ciencias). 
+            Consulta objetos en custodia, levanta tu reporte con folio único y valida tu propiedad de forma segura.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="showSection('reportar-perdido', document.querySelectorAll('nav button')[1])">+ Perdí un objeto</button>
+          <button class="btn btn-outline" onclick="showSection('registrar-hallazgo', document.querySelectorAll('nav button')[2])">Encontré un objeto</button>
+        </div>
+      </div>
+
+      <!-- KPIs en tiempo real -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="label">Total Registros</div>
+          <div class="value" id="kpi-total">0</div>
+          <div class="sub">Bitácora digital centralizada</div>
+        </div>
+        <div class="kpi-card">
+          <div class="label">En Resguardo Físico</div>
+          <div class="value" id="kpi-resguardo">0</div>
+          <div class="sub">Listos para validación en módulo</div>
+        </div>
+        <div class="kpi-card">
+          <div class="label">Reportados Perdidos</div>
+          <div class="value" id="kpi-perdidos">0</div>
+          <div class="sub">Búsqueda activa en campus</div>
+        </div>
+        <div class="kpi-card">
+          <div class="label">Entregados con Éxito</div>
+          <div class="value" id="kpi-entregados">0</div>
+          <div class="sub">Recaudado: <strong id="kpi-recaudado">$0 MXN</strong></div>
+        </div>
+      </div>
+
+      <!-- Proceso Operativo -->
+      <div class="process-box">
+        <h3>Proceso Operativo LOST-UASLP</h3>
+        <div class="steps-grid">
+          <div class="step-item">
+            <span class="step-num">1</span>
+            <h4>Recepción o Reporte</h4>
+            <p>El estudiante reporta el extravío en línea o entrega un artículo hallado en el módulo de Facultad de Ciencias.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">2</span>
+            <h4>Catalogación y Resguardo</h4>
+            <p>Se asigna folio único, categoría, ubicación en anaquel y se calcula la tarifa media de recuperación (3.5%).</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">3</span>
+            <h4>Validación de Propiedad</h4>
+            <p>El dueño presenta credencial UASLP y describe señas particulares confidenciales que coincidan con el registro.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">4</span>
+            <h4>Pago y Entrega</h4>
+            <p>Se cubre la tarifa de recuperación correspondiente, se firma el acuse digital y se actualiza el inventario.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Buscador y Filtros -->
+      <div class="toolbar">
+        <input type="text" id="searchInput" placeholder="Buscar por objeto, folio, lugar o descripción..." oninput="renderCatalog()" />
+        <select id="filterCategory" onchange="renderCatalog()">
+          <option value="ALL">Todas las categorías</option>
+        </select>
+        <select id="filterStatus" onchange="renderCatalog()">
+          <option value="ALL">Todos los estatus</option>
+          <option value="En resguardo">En resguardo</option>
+          <option value="Reportado perdido">Reportado perdido</option>
+          <option value="Entregado">Entregado</option>
+        </select>
+      </div>
+
+      <!-- Grid de Objetos -->
+      <div class="items-grid" id="catalogGrid"></div>
     </section>
 
-    <div class="container">
-        <div class="quick-actions">
-            <div class="action-card" onclick="openModal('reportModal')">
-                <i class="fa-solid fa-hand-holding-hand"></i>
-                <h3>Entrega de Objeto</h3>
-                <p>Reporta y entrega un objeto encontrado en el punto de colecta (Consejería).</p>
+    <!-- SECCIÓN 2: REPORTAR OBJETO PERDIDO -->
+    <section id="reportar-perdido" class="section">
+      <div class="form-card">
+        <h3>Levantar Reporte de Objeto Perdido</h3>
+        <p class="desc">Registra los datos de tu pertenencia extraviada para recibir notificación cuando ingrese al módulo.</p>
+
+        <form id="formPerdido" onsubmit="submitItem(event, 'Reportado perdido')">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Nombre del objeto *</label>
+              <input type="text" id="p-nombre" required placeholder="Ej. Calculadora Casio fx-991EX" />
             </div>
-            <div class="action-card" onclick="document.getElementById('catalogo').scrollIntoView({behavior: 'smooth'})">
-                <i class="fa-solid fa-boxes-stacked"></i>
-                <h3>Objetos Encontrados</h3>
-                <p>Explora la lista de artículos recientemente registrados y en resguardo.</p>
+            <div class="form-group">
+              <label>Categoría según tabulador *</label>
+              <select id="p-categoria" required onchange="updateFeePreview('p')"></select>
             </div>
-            <div class="action-card" onclick="openModal('claimModal')">
-                <i class="fa-solid fa-clipboard-check"></i>
-                <h3>Reclamar Pertenencia</h3>
-                <p>Solicita la devolución de tu objeto mediante formulario o de forma presencial.</p>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Lugar aproximado del extravío *</label>
+              <input type="text" id="p-lugar" required placeholder="Ej. Edificio P, Salón 12 / Biblioteca" />
             </div>
+            <div class="form-group">
+              <label>Fecha del extravío *</label>
+              <input type="date" id="p-fecha" required />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Nombre del alumno / docente *</label>
+              <input type="text" id="p-usuario" required placeholder="Ej. Sofía Hernández" />
+            </div>
+            <div class="form-group">
+              <label>Clave UASLP / Correo institucional *</label>
+              <input type="text" id="p-contacto" required placeholder="Ej. a314592@alumnos.uaslp.mx" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Descripción visible (color, marca, tamaño) *</label>
+            <input type="text" id="p-desc" required placeholder="Ej. Carcasa negra con tapa deslizante" />
+          </div>
+
+          <div class="form-group">
+            <label>Seña particular privada (para validar que eres el dueño) *</label>
+            <input type="text" id="p-sena" required placeholder="Ej. Tiene una calcomanía de estrella en la parte trasera" />
+          </div>
+
+          <div class="preview-fee">
+            <span>Tarifa media sugerida (3.5% del valor estimado): <strong id="p-tarifa-media">$8 MXN</strong></span>
+            <span>Tarifa ajustada con tope: <strong id="p-tarifa-tope">$50 MXN</strong></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Generar Folio de Extravío</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: REGISTRAR HALLAZGO (MÓDULO) -->
+    <section id="registrar-hallazgo" class="section">
+      <div class="form-card">
+        <h3>Registrar Objeto Encontrado (Recepción en Módulo)</h3>
+        <p class="desc">Alta en inventario físico (estantería de 20 m²) para objetos entregados por la comunidad universitaria.</p>
+
+        <form id="formHallazgo" onsubmit="submitItem(event, 'En resguardo')">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Nombre del artículo encontrado *</label>
+              <input type="text" id="h-nombre" required placeholder="Ej. Teléfono Samsung Galaxy A54" />
+            </div>
+            <div class="form-group">
+              <label>Categoría según tabulador *</label>
+              <select id="h-categoria" required onchange="updateFeePreview('h')"></select>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Dónde se encontró *</label>
+              <input type="text" id="h-lugar" required placeholder="Ej. Cafetería Facultad de Ciencias" />
+            </div>
+            <div class="form-group">
+              <label>Fecha de recepción *</label>
+              <input type="date" id="h-fecha" required />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Ubicación en almacén (Anaquel / Caja) *</label>
+              <input type="text" id="h-anaquel" required placeholder="Ej. Anaquel B - Nivel 2 (Electrónicos)" />
+            </div>
+            <div class="form-group">
+              <label>Quien entrega / Personal que recibe *</label>
+              <input type="text" id="h-usuario" required placeholder="Ej. Recepción Módulo Ciencias" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Descripción pública *</label>
+            <input type="text" id="h-desc" required placeholder="Ej. Color negro con funda transparente" />
+          </div>
+
+          <div class="form-group">
+            <label>Detalle de validación (oculto al público hasta reclamo) *</label>
+            <input type="text" id="h-sena" required placeholder="Ej. Fondo de pantalla de perro y credencial dentro de la funda" />
+          </div>
+
+          <div class="preview-fee">
+            <span>Tarifa media de recuperación (3.5%): <strong id="h-tarifa-media">$8 MXN</strong></span>
+            <span>Tarifa ajustada con tope: <strong id="h-tarifa-tope">$50 MXN</strong></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Guardar en Resguardo</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: TABULADOR DE TARIFAS -->
+    <section id="tabulador" class="section">
+      <div class="process-box">
+        <h3>Tabulador Oficial de Recuperación (2% – 5% del valor estimado)</h3>
+        <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 1rem;">
+          Los precios de recuperación se calculan tomando el <strong>3.5% (tarifa media sugerida)</strong> sobre el valor comercial de reposición, 
+          con un ticket promedio general de <strong>$111 MXN</strong> y una mediana de <strong>$23 MXN</strong> en artículos cotidianos.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Categoría de Objeto</th>
+                <th>Valor Estimado (MXN)</th>
+                <th>Cobro Mínimo (2%)</th>
+                <th>Tarifa Media (3.5%)</th>
+                <th>Cobro Máximo (5%)</th>
+                <th>Tarifa Ajustada (Tope)</th>
+              </tr>
+            </thead>
+            <tbody id="tariffTableBody"></tbody>
+          </table>
         </div>
+      </div>
+    </section>
+  </main>
 
-        <div class="main-grid">
-            <main id="catalogo">
-                <div class="section-title">
-                    <i class="fa-solid fa-list-check"></i>
-                    <h2>Objetos Recientemente Publicados</h2>
-                </div>
+  <!-- MODAL DE VALIDACIÓN Y ENTREGA -->
+  <div class="modal-backdrop" id="claimModal">
+    <div class="modal">
+      <h3 id="modalTitle">Validar Propiedad y Entregar</h3>
+      <p id="modalSubtitle" style="font-size: 0.88rem; color: var(--muted); margin-bottom: 1rem;"></p>
 
-                <div class="filter-container">
-                    <select>
-                        <option value="">Todas las Categorías</option>
-                        <option value="electronica">Electrónica</option>
-                        <option value="documentos">Credenciales / Documentos</option>
-                        <option value="accesorios">Accesorios / Mochilas</option>
-                        <option value="libros">Libros / Libretas</option>
-                    </select>
-                    <select>
-                        <option value="">Ubicación / Facultad</option>
-                        <option value="ingenieria">Facultad de Ingeniería</option>
-                        <option value="habitat">Facultad del Hábitat</option>
-                        <option value="ciencias">Facultad de Ciencias</option>
-                        <option value="consejeria">Consejería Central</option>
-                    </select>
-                </div>
+      <div class="form-group">
+        <label>Nombre y Clave Única UASLP del reclamante *</label>
+        <input type="text" id="claimStudent" placeholder="Ej. Carlos Méndez - 298410" />
+      </div>
 
-                <div class="catalog-grid">
-                    <div class="item-card">
-                        <div class="item-img">
-                            <i class="fa-solid fa-calculator"></i>
-                            <span class="item-badge">En Almacén</span>
-                        </div>
-                        <div class="item-details">
-                            <h4>Calculadora Casio fx-991EX</h4>
-                            <div class="item-info"><i class="fa-solid fa-location-dot"></i> Edificio B, Salón 12</div>
-                            <div class="item-info"><i class="fa-regular fa-clock"></i> 01 Sep, 10:30 AM</div>
-                            <button class="btn-claim" onclick="openModal('claimModal')">Reclamar Objeto</button>
-                        </div>
-                    </div>
+      <div class="form-group">
+        <label>Describe una seña particular del objeto para verificar *</label>
+        <input type="text" id="claimProof" placeholder="Ej. Color de funda, fondo de pantalla, contenido..." />
+      </div>
 
-                    <div class="item-card">
-                        <div class="item-img">
-                            <i class="fa-solid fa-id-card"></i>
-                            <span class="item-badge">En Almacén</span>
-                        </div>
-                        <div class="item-details">
-                            <h4>Credencial UASLP</h4>
-                            <div class="item-info"><i class="fa-solid fa-location-dot"></i> Cafetería Central</div>
-                            <div class="item-info"><i class="fa-regular fa-clock"></i> 01 Sep, 08:15 AM</div>
-                            <button class="btn-claim" onclick="openModal('claimModal')">Reclamar Objeto</button>
-                        </div>
-                    </div>
+      <div class="form-group">
+        <label>Esquema de cobro a aplicar *</label>
+        <select id="claimFeeType">
+          <option value="media">Tarifa Media Sugerida (3.5%)</option>
+          <option value="tope">Tarifa Ajustada con Tope</option>
+        </select>
+      </div>
 
-                    <div class="item-card">
-                        <div class="item-img">
-                            <i class="fa-solid fa-key"></i>
-                            <span class="item-badge">En Almacén</span>
-                        </div>
-                        <div class="item-details">
-                            <h4>Juego de Llaves (3)</h4>
-                            <div class="item-info"><i class="fa-solid fa-location-dot"></i> Estacionamiento Alumnos</div>
-                            <div class="item-info"><i class="fa-regular fa-clock"></i> 31 Ago, 04:45 PM</div>
-                            <button class="btn-claim" onclick="openModal('claimModal')">Reclamar Objeto</button>
-                        </div>
-                    </div>
+      <div id="storedHintBox" style="background:#f8fafc; border:1px dashed #cbd5e1; padding:0.65rem; border-radius:8px; font-size:0.82rem; color:#334155;">
+        <strong>Vista previa de control interno (Módulo):</strong> <span id="storedHintText"></span>
+      </div>
 
-                    <div class="item-card">
-                        <div class="item-img">
-                            <i class="fa-solid fa-headphones"></i>
-                            <span class="item-badge">En Almacén</span>
-                        </div>
-                        <div class="item-details">
-                            <h4>Audífonos Inalámbricos</h4>
-                            <div class="item-info"><i class="fa-solid fa-location-dot"></i> Biblioteca Central</div>
-                            <div class="item-info"><i class="fa-regular fa-clock"></i> 31 Ago, 02:00 PM</div>
-                            <button class="btn-claim" onclick="openModal('claimModal')">Reclamar Objeto</button>
-                        </div>
-                    </div>
-                </div>
-            </main>
-
-            <aside>
-                <div class="workflow-card" id="proceso">
-                    <h3 style="margin-bottom: 1rem; color: var(--primary-dark);"><i class="fa-solid fa-route"></i> Flujo del Sistema</h3>
-                    <div class="timeline">
-                        <div class="timeline-item">
-                            <h5>1. Hallazgo y Entrega</h5>
-                            <p>El objeto se entrega en el punto de colecta (Consejería).</p>
-                        </div>
-                        <div class="timeline-item">
-                            <h5>2. Registro de Hallazgo</h5>
-                            <p>Se capturan datos del alumno informante (Nombre, Matrícula, Semestre) y del objeto.</p>
-                        </div>
-                        <div class="timeline-item">
-                            <h5>3. Publicación y Resguardo</h5>
-                            <p>Se etiqueta el objeto y se almacena físicamente mientras se publica en la plataforma.</p>
-                        </div>
-                        <div class="timeline-item">
-                            <h5>4. Búsqueda y Reclamación</h5>
-                            <p>El dueño solicita el reclamo presencialmente o en la web validando sus datos personales.</p>
-                        </div>
-                        <div class="timeline-item">
-                            <h5>5. Entrega Final</h5>
-                            <p>Se valida la pertenencia y se concluye el registro de entrega.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="services-card" id="servicios">
-                    <h4><i class="fa-solid fa-star"></i> Servicios Adicionales LOST</h4>
-                    <ul class="services-list">
-                        <li><i class="fa-solid fa-receipt"></i> Tarifas de recuperación según el tipo de objeto.</li>
-                        <li><i class="fa-solid fa-gavel"></i> Subasta de objetos no reclamados tras cumplir el periodo límite.</li>
-                        <li><i class="fa-solid fa-tag"></i> Elaboración e impresión de etiquetas personalizadas para prevención.</li>
-                        <li><i class="fa-solid fa-bullhorn"></i> Mención especial de prevenciones y avisos ("Quemadura" amistosa comunitaria / Opcional).</li>
-                    </ul>
-                </div>
-            </aside>
-        </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal()">Cancelar</button>
+        <button class="btn btn-primary" onclick="confirmDelivery()">Confirmar Entrega y Cobro</button>
+      </div>
     </div>
+  </div>
 
-    <div class="modal" id="reportModal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeModal('reportModal')">&times;</span>
-            <h3 style="color: var(--primary-dark); margin-bottom: 1rem;"><i class="fa-solid fa-clipboard-list"></i> Registro de Objeto Encontrado</h3>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">Por favor, llena los datos de la persona que entrega el objeto y los detalles del hallazgo.</p>
-            
-            <form onsubmit="alert('¡Objeto registrado con éxito!'); closeModal('reportModal'); return false;">
-                <div class="form-group">
-                    <label>Nombre Completo del Informante</label>
-                    <input type="text" placeholder="Ej. Juan Pérez López" required>
-                </div>
-                <div class="form-group">
-                    <label>Matrícula</label>
-                    <input type="text" placeholder="Ej. 285940" required>
-                </div>
-                <div class="form-group">
-                    <label>Semestre</label>
-                    <input type="text" placeholder="Ej. 5to Semestre" required>
-                </div>
-                <div class="form-group">
-                    <label>Artículo Reportado</label>
-                    <input type="text" placeholder="Ej. Mochila negra con cuadernos" required>
-                </div>
-                <div class="form-group">
-                    <label>Lugar en que se encontró</label>
-                    <input type="text" placeholder="Ej. Edificio I, Aula 4" required>
-                </div>
-                <div class="form-group">
-                    <label>Hora y Fecha del Hallazgo</label>
-                    <input type="datetime-local" required>
-                </div>
-                <button type="submit" class="submit-btn">Registrar Objeto en LOST-UASLP</button>
-            </form>
-        </div>
-    </div>
+  <div class="toast" id="toast"></div>
 
-    <div class="modal" id="claimModal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeModal('claimModal')">&times;</span>
-            <h3 style="color: var(--primary-dark); margin-bottom: 1rem;"><i class="fa-solid fa-user-check"></i> Formulario de Reclamación</h3>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">Proporciona tus datos para comprobar la propiedad del artículo reclamado.</p>
-            
-            <form onsubmit="alert('Solicitud de reclamo enviada. Acude a Consejería para validar.'); closeModal('claimModal'); return false;">
-                <div class="form-group">
-                    <label>Nombre Completo del Reclamante</label>
-                    <input type="text" placeholder="Ej. María Fernanda Gómez" required>
-                </div>
-                <div class="form-group">
-                    <label>Matrícula</label>
-                    <input type="text" placeholder="Ej. 294012" required>
-                </div>
-                <div class="form-group">
-                    <label>Número de Teléfono</label>
-                    <input type="tel" placeholder="Ej. 444 123 4567" required>
-                </div>
-                <div class="form-group">
-                    <label>Descripción / Señas particulares del objeto</label>
-                    <textarea rows="3" placeholder="Proporciona detalles específicos para verificar tu propiedad..." required></textarea>
-                </div>
-                <button type="submit" class="submit-btn">Enviar Solicitud de Reclamo</button>
-            </form>
-        </div>
-    </div>
+  <footer>
+    LOST-UASLP · Proyecto de Evaluación de Proyectos de Inversión · Piloto Facultad de Ciencias (20 m²)
+  </footer>
 
-    <footer>
-        <p><strong>LOST - UASLP</strong> | Sistema de Gestión de Objetos Perdidos</p>
-        <p style="opacity: 0.7; font-size: 0.8rem; margin-top: 5px;">Versión Beta — Dirigido a la comunidad de alumnos UASLP.</p>
-    </footer>
+  <script>
+    // 1. TABULADOR OFICIAL CON PRECIOS MEDIOS (3.5%) Y TOPES SUGERIDOS
+    const TARIFFS = [
+      { id: "credenciales", nombre: "Credenciales / Documentos", valor: "$150 – $300", min: 3, media: 8, max: 15, tope: 50 },
+      { id: "llaves", nombre: "Llaves (juego / duplicado)", valor: "$200 – $500", min: 4, media: 12, max: 25, tope: 50 },
+      { id: "termos", nombre: "Termos / Accesorios personales", valor: "$300 – $700", min: 6, media: 18, max: 35, tope: 75 },
+      { id: "libros", nombre: "Libros / Libretas / Material escolar", valor: "$250 – $800", min: 5, media: 18, max: 40, tope: 75 },
+      { id: "calculadoras", nombre: "Calculadoras científicas", valor: "$400 – $900", min: 8, media: 23, max: 45, tope: 100 },
+      { id: "mochilas", nombre: "Mochilas / Estuches", valor: "$500 – $1,500", min: 10, media: 35, max: 75, tope: 150 },
+      { id: "audifonos", nombre: "Audífonos inalámbricos / Smartwatches", valor: "$800 – $3,500", min: 16, media: 75, max: 175, tope: 150 },
+      { id: "telefonos", nombre: "Teléfonos celulares / Tabletas", valor: "$3,500 – $12,000", min: 70, media: 271, max: 600, tope: 200 },
+      { id: "laptops", nombre: "Laptops / Equipo de cómputo", valor: "$9,000 – $22,000", min: 180, media: 543, max: 1100, tope: 250 }
+    ];
 
-    <script>
-        function openModal(modalId) {
-            document.getElementById(modalId).style.display = 'flex';
-        }
+    // 2. REGISTROS INICIALES REALISTAS DE LA FACULTAD DE CIENCIAS
+    let items = [
+      {
+        folio: "FC-001",
+        nombre: "Teléfono Samsung Galaxy A54",
+        catId: "telefonos",
+        lugar: "Laboratorio de Electrónica, Edificio I",
+        fecha: "2026-11-26",
+        estatus: "En resguardo",
+        anaquel: "Anaquel B - Nivel 1",
+        desc: "Color negro con funda transparente",
+        sena: "Fondo de pantalla de gato naranja y credencial UASLP detrás",
+        cobrado: 0
+      },
+      {
+        folio: "FC-002",
+        nombre: "Calculadora Científica Casio fx-991LA",
+        catId: "calculadoras",
+        lugar: "Salón 14, Planta Alta",
+        fecha: "2026-11-27",
+        estatus: "En resguardo",
+        anaquel: "Anaquel A - Nivel 3",
+        desc: "Color negro/azul con tapa protectora",
+        sena: "Iniciales 'J.M.' marcadas con corrector en la tapa",
+        cobrado: 0
+      },
+      {
+        folio: "FC-003",
+        nombre: "Credencial Universitaria UASLP",
+        catId: "credenciales",
+        lugar: "Explanada Facultad de Ciencias",
+        fecha: "2026-11-28",
+        estatus: "En resguardo",
+        anaquel: "Gaveta Documentos - A1",
+        desc: "Credencial vigente con portacredencial azul",
+        sena: "Matrícula terminación 4829 - Ingeniería Física",
+        cobrado: 0
+      },
+      {
+        folio: "FC-004",
+        nombre: "Audífonos Inalámbricos Redmi Buds",
+        catId: "audifonos",
+        lugar: "Biblioteca de Ciencias",
+        fecha: "2026-11-28",
+        estatus: "Reportado perdido",
+        anaquel: "Pendiente de hallazgo",
+        desc: "Estuche blanco ovalado",
+        sena: "Tiene un pequeño rayón junto al puerto de carga USB-C",
+        cobrado: 0
+      },
+      {
+        folio: "FC-005",
+        nombre: "Termo Metálico Azul 750 ml",
+        catId: "termos",
+        lugar: "Cafetería Ciencias",
+        fecha: "2026-11-25",
+        estatus: "Entregado",
+        anaquel: "Entregado a Ana Torres (Mat. 301122)",
+        desc: "Acero inoxidable azul marino con tapa negra",
+        sena: "Calcomanía de la NASA en la base",
+        cobrado: 18
+      },
+      {
+        folio: "FC-006",
+        nombre: "Laptop Lenovo IdeaPad 15\"",
+        catId: "laptops",
+        lugar: "Sala de Cómputo 2",
+        fecha: "2026-11-29",
+        estatus: "En resguardo",
+        anaquel: "Bóveda / Casillero Seguridad 1",
+        desc: "Color gris plata con cargador original",
+        sena: "Etiqueta de inventario estudiantil en la esquina inferior derecha",
+        cobrado: 0
+      }
+    ];
 
-        function closeModal(modalId) {
-            document.getElementById(modalId).style.display = 'none';
-        }
+    let selectedFolio = null;
 
-        window.onclick = function(event) {
-            if (event.target.classList.contains('modal')) {
-                event.target.style.display = 'none';
-            }
-        }
-    </script>
+    function getTariff(catId) {
+      return TARIFFS.find(t => t.id === catId) || TARIFFS[0];
+    }
+
+    function init() {
+      // Llenar selects de categorías
+      const selects = [
+        document.getElementById("filterCategory"),
+        document.getElementById("p-categoria"),
+        document.getElementById("h-categoria")
+      ];
+
+      TARIFFS.forEach(t => {
+        selects.forEach((sel, idx) => {
+          const opt = document.createElement("option");
+          opt.value = t.id;
+          opt.textContent = idx === 0 ? t.nombre : `${t.nombre} (Tarifa media: $${t.media} MXN)`;
+          sel.appendChild(opt);
+        });
+      });
+
+      // Llenar tabla del tabulador
+      const tbody = document.getElementById("tariffTableBody");
+      tbody.innerHTML = TARIFFS.map(t => `
+        <tr>
+          <td><strong>${t.nombre}</strong></td>
+          <td>${t.valor}</td>
+          <td>$${t.min} MXN</td>
+          <td class="highlight-col">$${t.media} MXN</td>
+          <td>$${t.max} MXN</td>
+          <td>$${t.tope} MXN</td>
+        </tr>
+      `).join("");
+
+      // Fecha por defecto hoy
+      const today = new Date().toISOString().split("T")[0];
+      document.getElementById("p-fecha").value = today;
+      document.getElementById("h-fecha").value = today;
+
+      updateFeePreview("p");
+      updateFeePreview("h");
+      renderCatalog();
+    }
+
+    function showSection(id, btn) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
+
+    function updateFeePreview(prefix) {
+      const catId = document.getElementById(`${prefix}-categoria`).value;
+      const t = getTariff(catId);
+      document.getElementById(`${prefix}-tarifa-media`).textContent = `$${t.media} MXN`;
+      document.getElementById(`${prefix}-tarifa-tope`).textContent = `$${t.tope} MXN`;
+    }
+
+    function renderCatalog() {
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      const cat = document.getElementById("filterCategory").value;
+      const status = document.getElementById("filterStatus").value;
+
+      // Actualizar KPIs
+      document.getElementById("kpi-total").textContent = items.length;
+      document.getElementById("kpi-resguardo").textContent = items.filter(i => i.estatus === "En resguardo").length;
+      document.getElementById("kpi-perdidos").textContent = items.filter(i => i.estatus === "Reportado perdido").length;
+      const entregados = items.filter(i => i.estatus === "Entregado");
+      document.getElementById("kpi-entregados").textContent = entregados.length;
+      const totalCobrado = entregados.reduce((acc, cur) => acc + (cur.cobrado || 0), 0);
+      document.getElementById("kpi-recaudado").textContent = `$${totalCobrado} MXN`;
+
+      const filtered = items.filter(item => {
+        const matchText =
+          item.nombre.toLowerCase().includes(q) ||
+          item.folio.toLowerCase().includes(q) ||
+          item.lugar.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q);
+        const matchCat = cat === "ALL" || item.catId === cat;
+        const matchStatus = status === "ALL" || item.estatus === status;
+        return matchText && matchCat && matchStatus;
+      });
+
+      const grid = document.getElementById("catalogGrid");
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="color:var(--muted); grid-column:1/-1; text-align:center; padding:2rem;">No se encontraron registros con esos filtros.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const t = getTariff(item.catId);
+        let badgeClass = "status-resguardo";
+        if (item.estatus === "Reportado perdido") badgeClass = "status-perdido";
+        if (item.estatus === "Entregado") badgeClass = "status-entregado";
+
+        const actionBtn = item.estatus !== "Entregado"
+          ? `<button class="btn btn-primary btn-sm" onclick="openClaimModal('${item.folio}')">
+              ${item.estatus === "En resguardo" ? "Reclamar / Validar" : "Marcar Hallado y Entregar"}
+             </button>`
+          : `<span style="font-size:0.8rem; color:var(--primary-dark); font-weight:700;">✔ Cobrado: $${item.cobrado} MXN</span>`;
+
+        return `
+          <div class="item-card">
+            <div>
+              <div class="item-header">
+                <span class="folio">Folio ${item.folio}</span>
+                <span class="status-badge ${badgeClass}">${item.estatus}</span>
+              </div>
+              <div class="item-title">${item.nombre}</div>
+              <div class="item-meta" style="margin-top:0.4rem;">
+                <p><strong>Categoría:</strong> ${t.nombre}</p>
+                <p><strong>Ubicación:</strong> ${item.lugar}</p>
+                <p><strong>Fecha:</strong> ${item.fecha}</p>
+                <p><strong>Detalle:</strong> ${item.desc}</p>
+                <p><strong>Resguardo:</strong> ${item.anaquel}</p>
+              </div>
+            </div>
+            <div>
+              <div class="fee-box">
+                <span>Tarifa media (3.5%):<br><small style="color:var(--muted);">Tope sugerido: $${t.tope}</small></span>
+                <span class="fee-price">$${t.media} MXN</span>
+              </div>
+              <div style="margin-top:0.75rem; display:flex; justify-content:flex-end;">
+                ${actionBtn}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function submitItem(e, estatusInicial) {
+      e.preventDefault();
+      const p = estatusInicial === "Reportado perdido" ? "p" : "h";
+      const nextNum = String(items.length + 1).padStart(3, "0");
+      const newItem = {
+        folio: `FC-${nextNum}`,
+        nombre: document.getElementById(`${p}-nombre`).value.trim(),
+        catId: document.getElementById(`${p}-categoria`).value,
+        lugar: document.getElementById(`${p}-lugar`).value.trim(),
+        fecha: document.getElementById(`${p}-fecha`).value,
+        estatus: estatusInicial,
+        anaquel: p === "h"
+          ? document.getElementById("h-anaquel").value.trim()
+          : `Reportado por ${document.getElementById("p-usuario").value.trim()}`,
+        desc: document.getElementById(`${p}-desc`).value.trim(),
+        sena: document.getElementById(`${p}-sena`).value.trim(),
+        cobrado: 0
+      };
+
+      items.unshift(newItem);
+      e.target.reset();
+      const today = new Date().toISOString().split("T")[0];
+      document.getElementById(`${p}-fecha`).value = today;
+      updateFeePreview(p);
+      renderCatalog();
+      showSection("inicio", document.querySelectorAll("nav button")[0]);
+      showToast(`Registro creado exitosamente con Folio ${newItem.folio}`);
+    }
+
+    function openClaimModal(folio) {
+      selectedFolio = folio;
+      const item = items.find(i => i.folio === folio);
+      const t = getTariff(item.catId);
+
+      document.getElementById("modalTitle").textContent = `Validación de Entrega · ${item.folio}`;
+      document.getElementById("modalSubtitle").textContent = `${item.nombre} (${t.nombre})`;
+      document.getElementById("storedHintText").textContent = item.sena;
+
+      const feeSel = document.getElementById("claimFeeType");
+      feeSel.options[0].text = `Tarifa Media Sugerida (3.5%) — $${t.media} MXN`;
+      feeSel.options[1].text = `Tarifa Ajustada con Tope — $${t.tope} MXN`;
+
+      document.getElementById("claimStudent").value = "";
+      document.getElementById("claimProof").value = "";
+      document.getElementById("claimModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("claimModal").classList.remove("open");
+      selectedFolio = null;
+    }
+
+    function confirmDelivery() {
+      const student = document.getElementById("claimStudent").value.trim();
+      const proof = document.getElementById("claimProof").value.trim();
+      if (!student || !proof) {
+        alert("Por favor ingresa la clave del reclamante y la seña de validación.");
+        return;
+      }
+
+      const item = items.find(i => i.folio === selectedFolio);
+      const t = getTariff(item.catId);
+      const feeType = document.getElementById("claimFeeType").value;
+      const amount = feeType === "media" ? t.media : t.tope;
+
+      item.estatus = "Entregado";
+      item.anaquel = `Entregado a ${student}`;
+      item.cobrado = amount;
+
+      closeModal();
+      renderCatalog();
+      showToast(`✔ Entrega confirmada (${item.folio}). Cobro registrado: $${amount} MXN`);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.style.display = "block";
+      setTimeout(() => { toast.style.display = "none"; }, 3500);
+    }
+
+    init();
+  </script>
 </body>
 </html>
